@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Document</title>
+</head>
+<body>
+    <ul>
+        <li th:text="${title}"></li>
+        <!-- aquí accedo a los atributos por medio de los getters y setters, solo qye 
+        thyneleaf oculta esto. Es user.name y user.lastname porque user es un obtejo
+        dentro de un Map -->
+        <li th:text="${user.name}"></li>
+        <li th:text="${user.lastname}"></li>
+        <li th:if="${user.email}" th:text="${user.email}"></li>
+        <li th:if="${not (user.email != null)}" th:text="${'no tiene email'}"></li>
+    </ul>
+    
+    <!-- para objetos y variables se usa "$" y para rutas se 
+    usa el @ -->
+    <a th:href="@{/api/list}">ver listado</a>
+    
+    <!-- Para enviar parametros -->
+    <!-- recordemos que es mensaje el parámetro porque en el controlador está
+    así en foo @RequestParam(required = false, defaultValue = "No enviaste nada", name = "mensaje") -->
+    <!-- <a th:href="@{'/api/params/foo?mensaje='+${title}}">ver mensaje</a> -->
+    
+    <!-- Otra forma de hacer el envío -->
+    <a th:href="@{/api/params/foo(mensaje='Hola q tal')}">ver mensaje</a>
+
+    <!-- enviar varias variables por parametro -->
+    <a th:href="@{/api/params/bar(text='Hola a bar', code=123456)}">ver bar 2 variables</a>
+
+    <!-- ahora parametros con el oath variable -->
+    <a th:href="@{/api/var/baz/ + ${title}}">ver var path variable</a>
+    <a th:href="@{/api/var/baz/ + 'hallo frieren tag'}">path variable 2</a>
+
+</body>
+</html>

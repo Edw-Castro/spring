@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-SpringbootErrorApplication<springboot-error>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.korbin.curso.springboot.error.springboot_error.SpringbootErrorApplication",
+            "projectName": "springboot-error",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-SpringbootInterceptorApplication<springboot-interceptor>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.korbin.curso.springboot.interceptor.springboot_interceptor.SpringbootInterceptorApplication",
+            "projectName": "springboot-interceptor",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
